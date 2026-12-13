@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { styles } from '../style';
 import { navLinks } from '../constants';
 import { logo, menu, close } from '../assets';
-import Abdulla_CV from '../assets/download/New_Resume.pdf';
+import Abdulla_Resume from '../assets/download/Abdulla_Vora_Resume.pdf';
 
 const Navbar = () => {
   const [active, setActive] = useState('');
@@ -68,13 +68,13 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* CV Download */}
+      {/* Resume Download */}
       <a
-        href={Abdulla_CV}
-        download="Abdulla_Full_Stack_CV.pdf"
+        href={Abdulla_Resume}
+        download="Abdulla_Vora_Resume.pdf"
         className="text-white font-semibold text-[16px] cursor-pointer hover:text-secondary ms-3"
       >
-        CV Download
+        Resume
       </a>
     </nav>
   );
