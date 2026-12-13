@@ -29,8 +29,8 @@ const Computers = ({ isMobile }) => {
       {/* The computer model */}
       <primitive
         object={scene}
-        scale={isMobile ? 0.7 : 0.70}
-        position={[0, -2.75, -1.5]}
+        scale={isMobile ? 0.42 : 0.70}
+        position={isMobile ? [0, -2.2, -1.0] : [0, -2.75, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
         castShadow
         receiveShadow

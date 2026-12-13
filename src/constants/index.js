@@ -71,7 +71,7 @@ const services = [
     icon: backend,
   },
   {
-    title: "AI & Real-Time Apps",
+    title: "AI Solutions",
     icon: creator,
   },
 ];
