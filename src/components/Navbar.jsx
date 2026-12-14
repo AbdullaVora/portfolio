@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { styles } from '../style';
 import { navLinks } from '../constants';
 import { logo, menu, close } from '../assets';
-import Abdulla_Resume from '../assets/download/Abdulla_Vora_Resume.pdf';
+import Abdulla_Resume from '../assets/download/Abdulla_Vora.pdf';
 
 const Navbar = () => {
   const [active, setActive] = useState('');
