@@ -1,7 +1,6 @@
 import React, { useRef, Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { View, Preload, OrbitControls } from '@react-three/drei'
-import CanvasLoader from './Loader'
 import { SectionWrapper } from '../hoc'
 import { technologies } from '../constants'
 import { motion } from 'framer-motion'
@@ -25,7 +24,7 @@ const Tech = () => {
             key={technology.name}
           >
             <View className="w-full h-full cursor-grab active:cursor-grabbing">
-              <Suspense fallback={<CanvasLoader />}>
+              <Suspense fallback={null}>
                 <OrbitControls enableZoom={false} />
                 <Ball imgUrl={technology.icon} />
               </Suspense>

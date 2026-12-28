@@ -13,7 +13,7 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
     <motion.div variants={fadeIn("up", "spring", index * 0.2, 0.75)}>
       <Tilt options={{ max: 45, scale: 1, speed: 300 }} className="bg-tertiary p-4 rounded-2xl w-full h-full flex flex-col">
         <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl bg-black/20">
-          <img src={image} alt={name} className='w-full h-full object-cover object-top' />
+          <img src={image} alt={name} loading="lazy" className='w-full h-full object-cover object-top' />
         </div>
         <div className="mt-4">
           <h3 className='text-white font-bold text-[24px]'>{name}</h3>
@@ -33,7 +33,7 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/40 border border-white/15 hover:border-[#915EFF] hover:bg-[#915EFF]/20 text-white text-[13px] font-medium transition-all duration-200"
               >
-                <img src={github} alt="GitHub" className="w-4 h-4 object-contain" />
+                <img src={github} alt="GitHub" loading="lazy" className="w-4 h-4 object-contain" />
                 <span>GitHub</span>
               </a>
             )}
@@ -44,7 +44,7 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#915EFF]/20 border border-[#915EFF]/60 hover:bg-[#915EFF] text-white text-[13px] font-medium transition-all duration-200"
               >
-                <img src={live} alt="Live View" className="w-4 h-4 object-contain" />
+                <img src={live} alt="Live View" loading="lazy" className="w-4 h-4 object-contain" />
                 <span>Live View</span>
               </a>
             )}

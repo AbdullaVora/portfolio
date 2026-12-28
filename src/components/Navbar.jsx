@@ -22,7 +22,7 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
+          <img src={logo} alt="logo" loading="lazy" className="w-9 h-9 object-contain" />
           <p className="text-white text-[18px] font-bold cursor-pointer flex items-center">
             ABDULLA &nbsp;&nbsp;<span className="sm:block hidden">|&nbsp;&nbsp; FULL STACK DEVELOPER</span>
           </p>
@@ -48,6 +48,7 @@ const Navbar = () => {
         <img
           src={toggle ? close : menu}
           alt="menu"
+          loading="lazy"
           className="w-[28px] h-[28px] object-contain cursor-pointer"
           onClick={() => setToggle(!toggle)}
         />

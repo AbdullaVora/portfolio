@@ -1,7 +1,6 @@
 import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Decal, Float, OrbitControls, useTexture } from '@react-three/drei';
-import CanvasLoader from '../Loader';
 
 const Ball = ({ imgUrl }) => {
   const decal = useTexture(imgUrl);
@@ -26,7 +25,7 @@ const Ball = ({ imgUrl }) => {
 const BallCanvas = ({ icon }) => {
   return (
     <Canvas frameloop="demand" shadows gl={{ preserveDrawingBuffer: true }}>
-      <Suspense fallback={<CanvasLoader />}>
+      <Suspense fallback={null}>
         <OrbitControls enableZoom={false} />
         <Ball imgUrl={icon} />
       </Suspense>
