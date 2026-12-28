@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 const Computers = ({ isMobile }) => {
-  const { scene } = useGLTF("./desktop_pc/scene.gltf");
+  const { scene } = useGLTF("./desktop_pc/scene.glb");
 
   return (
     <mesh>
@@ -21,8 +21,8 @@ const Computers = ({ isMobile }) => {
         penumbra={1}
         intensity={2}
         target={scene}
-        castShadow
-        shadow-mapSize={1024}
+        castShadow={!isMobile}
+        shadow-mapSize={512}
       />
 
       {/* The computer model */}
@@ -31,8 +31,8 @@ const Computers = ({ isMobile }) => {
         scale={isMobile ? 0.42 : 0.70}
         position={isMobile ? [0, -2.2, -1.0] : [0, -2.75, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
-        castShadow
-        receiveShadow
+        castShadow={!isMobile}
+        receiveShadow={!isMobile}
       />
     </mesh>
   );
@@ -59,9 +59,9 @@ const ComputerCanvas = () => {
   return (
     <Canvas
       frameloop="demand"
-      shadows
+      shadows={!isMobile}
+      dpr={[1, 1.5]}
       camera={{ position: [20, 3, 5], fov: 25 }}
-      gl={{ preserveDrawingBuffer: true }}
     >
       <Suspense fallback={null}>
         <OrbitControls

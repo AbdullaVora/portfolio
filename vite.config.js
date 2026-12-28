@@ -24,5 +24,35 @@ export default defineConfig({
   build: {
     minify: true,
     cssMinify: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/')
+          if (normalized.includes('/node_modules/')) {
+            if (
+              normalized.includes('/three/') ||
+              normalized.includes('/@react-three/') ||
+              normalized.includes('/maath/')
+            ) {
+              return 'three-vendor'
+            }
+            if (
+              normalized.includes('/framer-motion/') ||
+              normalized.includes('/motion-dom/') ||
+              normalized.includes('/motion-utils/')
+            ) {
+              return 'motion-vendor'
+            }
+            if (
+              normalized.includes('/react/') ||
+              normalized.includes('/react-dom/') ||
+              normalized.includes('/react-router-dom/')
+            ) {
+              return 'react-vendor'
+            }
+          }
+        },
+      },
+    },
   },
 })

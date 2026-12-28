@@ -1,9 +1,24 @@
-import React from 'react'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import { motion } from "framer-motion"
 import { styles } from "../style"
-import { ComputersCanvas } from "./canvas"
+
+const ComputersCanvas = lazy(() => import("./canvas/Computers"))
 
 const Hero = () => {
+  const [showCanvas, setShowCanvas] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => setShowCanvas(true), { timeout: 1000 })
+      return () => window.cancelIdleCallback(id)
+    }
+
+    const timer = window.setTimeout(() => setShowCanvas(true), 150)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <>
       <section className='relative w-full h-screen mx-auto'>
@@ -19,7 +34,11 @@ const Hero = () => {
             </p>
           </div>
         </div>
-        <ComputersCanvas />
+        {showCanvas && (
+          <Suspense fallback={null}>
+            <ComputersCanvas />
+          </Suspense>
+        )}
 
         <div className="absolute bottom-8 xs:bottom-5 w-full flex justify-center items-center">
           <a href="#about">
